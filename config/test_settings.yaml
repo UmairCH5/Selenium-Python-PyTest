@@ -1,0 +1,36 @@
+# Environment aware test configuration.
+# Override values at runtime with env vars or CLI options.
+default:
+  base_url: https://demoblaze.com
+  browser: chrome
+  headless: false
+  implicit_wait: 2
+  explicit_wait: 10
+  screenshots_on: failure
+  page_load_timeout: 30
+  grid:
+    enabled: false
+    url: null
+  credentials:
+    username: ${DEMO_USERNAME:-demo_user}
+    password: ${DEMO_PASSWORD:-Password123}
+  pages:
+    home: framework.pages.home_page.HomePage
+    login: framework.pages.login_page.LoginPage
+    signup: framework.pages.signup_page.SignUpPage
+    product: framework.pages.product_page.ProductPage
+    cart: framework.pages.cart_page.CartPage
+    checkout: framework.pages.checkout_page.CheckoutPage
+
+staging:
+  base_url: https://demoqa.com
+  headless: true
+  grid:
+    enabled: true
+    url: http://selenium-grid:4444/wd/hub
+  explicit_wait: 20
+
+production:
+  base_url: https://example.com
+  headless: true
+  implicit_wait: 5

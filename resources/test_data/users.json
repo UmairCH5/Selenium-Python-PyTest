@@ -1,0 +1,12 @@
+[
+  {
+    "username": "demo_user",
+    "password": "Password123",
+    "role": "admin"
+  },
+  {
+    "username": "readonly_user",
+    "password": "Password456",
+    "role": "viewer"
+  }
+]
